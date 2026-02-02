@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noufal Restaurant - Authentic Indian Cuisine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #c62828;
+            --primary-dark: #8e0000;
+            --secondary: #f9a825;
+            --accent: #2e7d32;
+            --light: #fff9e6;
+            --dark: #1a1a1a;
+            --veg: #2e7d32;
+            --nonveg: #c62828;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Loading Page */
+        #loading-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a1c1c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+        
+        .restaurant-title-3d {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 800;
+            color: #f9a825;
+            text-shadow: 
+                0 1px 0 #ccc,
+                0 2px 0 #c9c9c9,
+                0 3px 0 #bbb,
+                0 4px 0 #b9b9b9,
+                0 5px 0 #aaa,
+                0 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                0 1px 3px rgba(0,0,0,.3),
+                0 3px 5px rgba(0,0,0,.2),
+                0 5px 10px rgba(0,0,0,.25),
+                0 10px 10px rgba(0,0,0,.2),
+                0 20px 20px rgba(0,0,0,.15);
+            animation: pulse 2s infinite alternate;
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        
+        .loading-subtitle {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 7px solid rgba(249, 168, 37, 0.3);
+            border-top: 7px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Login Page */
+        #login-page, #register-page, #forgot-password-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+        
+        .login-container, .register-container, .forgot-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .login-left, .register-left, .forgot-left {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .login-right, .register-right, .forgot-right {
+            flex: 1;
+            background: linear-gradient(rgba(198, 40, 40, 0.8), rgba(249, 168, 37, 0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+        }
+        
+        .login-title, .register-title, .forgot-title {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .login-subtitle, .register-subtitle, .forgot-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .login-btn, .register-btn, .forgot-btn, .back-to-login {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .login-btn:hover, .register-btn:hover, .forgot-btn:hover, .back-to-login:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .login-options, .register-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .login-options a, .register-options a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .login-options a:hover, .register-options a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .dog-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .dog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Main Restaurant Page */
+        #restaurant-page {
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .restaurant-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-input {
+            padding: 10px 15px;
+            padding-left: 40px;
+            border-radius: 20px;
+            border: none;
+            width: 250px;
+            font-size: 16px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .profile-icon {
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .profile-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .main-container {
+            display: flex;
+            padding: 20px;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            flex: 0 0 300px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+        
+        .food-intro {
+            margin-bottom: 30px;
+        }
+        
+        .food-intro h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .food-intro p {
+            line-height: 1.6;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        
+        .food-images {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .food-img {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-container {
+            flex: 1;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .menu-title {
+            font-size: 2rem;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .menu-tab {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            background-color: #f0f0f0;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .menu-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .menu-tab:hover:not(.active) {
+            background-color: #e0e0e0;
+        }
+        
+        .category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #eee;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-item {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .item-details {
+            padding: 20px;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .item-type {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .veg {
+            background-color: var(--veg);
+            border: 2px solid var(--veg);
+        }
+        
+        .nonveg {
+            background-color: var(--nonveg);
+            border: 2px solid var(--nonveg);
+        }
+        
+        .item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background-color: #ddd;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Cart */
+        .cart-icon {
+            position: relative;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: right 0.5s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .cart-total {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 2px solid #eee;
+        }
+        
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .checkout-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            z-index: 1000;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .profile-dropdown.active {
+            display: block;
+        }
+        
+        .profile-header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .profile-details {
+            padding: 20px;
+        }
+        
+        .profile-info {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-info i {
+            color: var(--primary);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .logout-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+        
+        .logout-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Payment Modal */
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            display: none;
+        }
+        
+        .payment-modal.active {
+            display: flex;
+        }
+        
+        .payment-container {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .payment-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .payment-body {
+            padding: 30px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .payment-option i {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+        
+        .payment-details {
+            margin-top: 20px;
+        }
+        
+        .upi-id {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px dashed #ccc;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+        }
+        
+        .qr-code span {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .confirm-payment {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .confirm-payment:hover {
+            background-color: #1b5e20;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-title {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .location-map {
+            width: 100%;
+            height: 200px;
+            background-color: #333;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .restaurant-title-3d {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .login-container, .register-container, .forgot-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .restaurant-name {
+                font-size: 2rem;
+            }
+            
+            .search-input {
+                width: 200px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .cart-sidebar.active {
+                right: 0;
+            }
+            
+            .restaurant-title-3d {
+                font-size: 2.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Page -->
+    <div id="loading-page">
+        <div class="restaurant-title-3d">NOUFAL RESTAURANT</div>
+        <div class="loading-subtitle">Serving Authentic Indian Cuisine Since 1995</div>
+        <div class="spinner"></div>
+        <div style="color: #fff; font-size: 1.2rem;">Loading your culinary experience...</div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="hidden">
+        <div class="login-container">
+            <div class="login-left">
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to access your account</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    
+                    <div class="login-options">
+                        <a href="#" id="forgot-password-link">
+                            <i class="fas fa-key"></i> Forgot Password?
+                        </a>
+                        <a href="#" id="register-link">
+                            <i class="fas fa-user-plus"></i> Create New Account
+                        </a>
+                    </div>
+                </form>
+                
+                <div style="margin-top: 30px; font-size: 14px; color: #777; text-align: center;">
+                    <p>Demo Accounts:</p>
+                    <p>Email: user@noufal.com | Password: noufal123</p>
+                    <p>Email: admin@noufal.com | Password: admin123</p>
+                </div>
+            </div>
+            
+            <div class="login-right">
+                <div class="dog-image">
+                    <img src="WhatsApp Image 2026-02-02 at 10.09.14 PM.jpeg" alt="Dog Mascot">
+                </div>
+                <h2 style="margin-bottom: 10px;">NOUFAL RESTAURANT</h2>
+                <p style="text-align: center; margin-bottom: 20px;">Authentic Indian flavors with a touch of tradition</p>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-utensils" style="font-size: 1.5rem; margin-bottom: 5px;"></i>
+                        <div>Veg & Non-Veg</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-star" style="font-size: 1.5rem; margin-bottom: 5px;"></i>
+                        <div>Premium Quality</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-truck" style="font-size: 1.5rem; margin-bottom: 5px;"></i>
+                        <div>Fast Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="hidden">
+        <div class="register-container">
+            <div class="register-left">
+                <h1 class="register-title">Create Account</h1>
+                <p class="register-subtitle">Join Noufal Restaurant family</p>
+                
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" placeholder="Create a password (min 6 characters)" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <button type="submit" class="register-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    
+                    <div class="register-options">
+                        <a href="#" id="back-to-login">
+                            <i class="fas fa-arrow-left"></i> Back to Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="register-right">
+                <div class="dog-image">
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Dog Mascot">
+                </div>
+                <h2 style="margin-bottom: 10px;">Join Our Family</h2>
+                <p style="text-align: center; margin-bottom: 20px;">Create an account to enjoy these benefits:</p>
+                <div style="text-align: left; width: 100%;">
+                    <p><i class="fas fa-check-circle" style="color: #2e7d32; margin-right: 10px;"></i> Faster ordering process</p>
+                    <p><i class="fas fa-check-circle" style="color: #2e7d32; margin-right: 10px;"></i> Order history tracking</p>
+                    <p><i class="fas fa-check-circle" style="color: #2e7d32; margin-right: 10px;"></i> Exclusive offers & discounts</p>
+                    <p><i class="fas fa-check-circle" style="color: #2e7d32; margin-right: 10px;"></i> Personalized recommendations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Page -->
+    <div id="forgot-password-page" class="hidden">
+        <div class="forgot-container">
+            <div class="forgot-left">
+                <h1 class="forgot-title">Reset Password</h1>
+                <p class="forgot-subtitle">Enter your email to reset your password</p>
+                
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <label for="forgot-email">Email Address</label>
+                        <input type="email" id="forgot-email" placeholder="Enter your registered email" required>
+                    </div>
+                    
+                    <button type="submit" class="forgot-btn">
+                        <i class="fas fa-paper-plane"></i> Send Reset Link
+                    </button>
+                    
+                    <a href="#" class="back-to-login" id="back-to-login-from-forgot">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </a>
+                </form>
+            </div>
+            
+            <div class="forgot-right">
+                <div class="dog-image">
+                    <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Dog Mascot">
+                </div>
+                <h2 style="margin-bottom: 10px;">Password Help</h2>
+                <p style="text-align: center; margin-bottom: 20px;">We'll send you a link to reset your password.</p>
+                <div style="text-align: left; width: 100%;">
+                    <p><i class="fas fa-info-circle" style="color: #f9a825; margin-right: 10px;"></i> Check your email inbox</p>
+                    <p><i class="fas fa-info-circle" style="color: #f9a825; margin-right: 10px;"></i> Click the reset link in the email</p>
+                    <p><i class="fas fa-info-circle" style="color: #f9a825; margin-right: 10px;"></i> Create a new password</p>
+                    <p><i class="fas fa-info-circle" style="color: #f9a825; margin-right: 10px;"></i> Login with your new password</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Restaurant Page -->
+    <div id="restaurant-page" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="restaurant-name">NOUFAL RESTAURANT</h1>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="search-input" placeholder="Search dishes...">
+                </div>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <div class="profile-icon" id="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profile-dropdown">
+            <div class="profile-header">
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Profile Picture" class="profile-pic" id="profile-pic">
+                <div class="profile-name" id="profile-name">Guest User</div>
+            </div>
+            <div class="profile-details">
+                <div class="profile-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>R95J+CMR muthaliyarpatti, therkukadayam, tenkasi, tamilnadu</span>
+                </div>
+                <div class="profile-info">
+                    <i class="fas fa-phone"></i>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="profile-info">
+                    <i class="fas fa-envelope"></i>
+                    <span id="profile-email">contact@noufalrestaurant.com</span>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="food-intro">
+                    <h2>Our Food Philosophy</h2>
+                    <p>At Noufal Restaurant, we believe in serving food that delights all your senses. Our chefs combine traditional recipes with modern techniques to create unforgettable culinary experiences.</p>
+                    <p>We use only the freshest ingredients sourced from local markets and trusted suppliers to ensure every dish is packed with flavor and nutrition.</p>
+                    <p>Whether you're craving hearty vegetarian fare or succulent non-vegetarian specialties, our menu has something to satisfy every palate.</p>
+                </div>
+                <div class="food-images">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1365&q=80" alt="Vegetarian Thali" class="food-img">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Non-Vegetarian Platter" class="food-img">
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="menu-container">
+                <div class="menu-header">
+                    <h2 class="menu-title">Our Menu</h2>
+                    <div class="menu-tabs">
+                        <button class="menu-tab active" data-tab="veg">Vegetarian</button>
+                        <button class="menu-tab" data-tab="nonveg">Non-Vegetarian</button>
+                    </div>
+                </div>
+
+                <!-- Vegetarian Menu -->
+                <div id="veg-menu" class="menu-content">
+                    <!-- Starters -->
+                    <div class="category">
+                        <h3 class="category-title">Starters</h3>
+                        <div class="menu-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Main Course -->
+                    <div class="category">
+                        <h3 class="category-title">Main Course</h3>
+                        <div class="menu-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Rice & Breads -->
+                    <div class="category">
+                        <h3 class="category-title">Rice & Breads</h3>
+                        <div class="menu-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Non-Vegetarian Menu -->
+                <div id="nonveg-menu" class="menu-content hidden">
+                    <!-- Non-Veg items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3 class="cart-title">Your Order</h3>
+                <button class="close-cart" id="close-cart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be populated by JavaScript -->
+            </div>
+            <div class="cart-total">
+                <div class="total-line">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div class="total-line">
+                    <span>Tax (5%)</span>
+                    <span id="cart-tax">₹0</span>
+                </div>
+                <div class="total-line">
+                    <span>Delivery</span>
+                    <span>₹40</span>
+                </div>
+                <div class="total-line" style="font-size: 1.3rem; color: var(--primary);">
+                    <span>Total</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">
+                    <i class="fas fa-credit-card"></i> Proceed to Checkout
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div class="payment-modal" id="payment-modal">
+            <div class="payment-container">
+                <div class="payment-header">Complete Your Payment</div>
+                <div class="payment-body">
+                    <div class="payment-option" id="upi-option">
+                        <i class="fas fa-qrcode"></i>
+                        <div>
+                            <div style="font-weight: 600;">UPI / QR Code Payment</div>
+                            <div style="font-size: 0.9rem; color: #666;">Scan QR code or use UPI ID</div>
+                        </div>
+                    </div>
+                    <div class="payment-option">
+                        <i class="fas fa-credit-card"></i>
+                        <div>
+                            <div style="font-weight: 600;">Credit/Debit Card</div>
+                            <div style="font-size: 0.9rem; color: #666;">Pay securely with your card</div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details" id="upi-details">
+                        <div class="upi-id">noufal.restaurant@okhdfcbank</div>
+                        <div class="qr-code">
+                            <span>Scan this QR code with any UPI app</span>
+                        </div>
+                        <button class="confirm-payment" id="confirm-payment">
+                            <i class="fas fa-check-circle"></i> Confirm Payment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">NOUFAL RESTAURANT</h3>
+                    <p>Serving authentic Indian cuisine since 1995. Our commitment to quality and tradition has made us a favorite dining destination in Tenkasi.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <i class="fab fa-facebook" style="font-size: 1.5rem; cursor: pointer;"></i>
+                        <i class="fab fa-instagram" style="font-size: 1.5rem; cursor: pointer;"></i>
+                        <i class="fab fa-twitter" style="font-size: 1.5rem; cursor: pointer;"></i>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> R95J+CMR muthaliyarpatti, therkukadayam, tenkasi, tamilnadu</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> contact@noufalrestaurant.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Opening Hours</h3>
+                    <p>Monday - Sunday: 11:00 AM - 11:00 PM</p>
+                    <p>Breakfast: 8:00 AM - 11:00 AM</p>
+                    <p>Home Delivery: 11:00 AM - 10:30 PM</p>
+                    <div class="location-map">
+                        <span>Location Map</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Data for menu items
+        const vegMenuItems = {
+            "Starters": [
+                { name: "Veg Spring Rolls", price: 180, image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Paneer Tikka", price: 220, image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Veg Manchurian (Dry/Gravy)", price: 200, image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Crispy Corn", price: 160, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Hara Bhara Kebab", price: 190, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Gobi 65", price: 170, image: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Paneer Pakora", price: 150, image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" }
+            ],
+            "Main Course": [
+                { name: "Paneer Butter Masala", price: 280, image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Shahi Paneer", price: 290, image: "https://images.unsplash.com/photo-1630918328731-80c8c4f03743?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Kadai Paneer", price: 270, image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Mix Veg Curry", price: 220, image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Veg Kolhapuri", price: 240, image: "https://images.unsplash.com/photo-1633945274309-5c3c5c63ca05?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Aloo Gobi", price: 200, image: "https://images.unsplash.com/photo-1585937421612-70ca003675ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Dal Fry / Dal Tadka", price: 180, image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Chole Masala", price: 210, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Rajma Masala", price: 210, image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" }
+            ],
+            "Rice & Breads": [
+                { name: "Steamed Rice", price: 120, image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Veg Pulao", price: 180, image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Veg Fried Rice", price: 200, image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Jeera Rice", price: 150, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Butter Naan", price: 50, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" },
+                { name: "Plain Naan", price: 40, image: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "veg" }
+            ]
+        };
+
+        const nonVegMenuItems = {
+            "Starters": [
+                { name: "Chicken Tikka", price: 280, image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" },
+                { name: "Fish Fry", price: 320, image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" },
+                { name: "Mutton Kebab", price: 350, image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" },
+                { name: "Chicken 65", price: 250, image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" }
+            ],
+            "Main Course": [
+                { name: "Butter Chicken", price: 320, image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" },
+                { name: "Chicken Biryani", price: 280, image: "https://images.unsplash.com/photo-1630918328731-80c8c4f03743?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" },
+                { name: "Mutton Rogan Josh", price: 380, image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" },
+                { name: "Fish Curry", price: 300, image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", type: "nonveg" }
+            ]
+        };
+
+        // User accounts data
+        let users = [
+            { email: "user@noufal.com", password: "noufal123", name: "Regular User", phone: "+91 9876543210" },
+            { email: "admin@noufal.com", password: "admin123", name: "Admin User", phone: "+91 9123456789" }
+        ];
+
+        // Current user
+        let currentUser = null;
+
+        // Cart data
+        let cart = [];
+
+        // DOM Elements
+        const loadingPage = document.getElementById('loading-page');
+        const loginPage = document.getElementById('login-page');
+        const registerPage = document.getElementById('register-page');
+        const forgotPage = document.getElementById('forgot-password-page');
+        const restaurantPage = document.getElementById('restaurant-page');
+        
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const forgotForm = document.getElementById('forgot-password-form');
+        
+        const profileIcon = document.getElementById('profile-icon');
+        const profileDropdown = document.getElementById('profile-dropdown');
+        const logoutBtn = document.getElementById('logout-btn');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCart = document.getElementById('close-cart');
+        const cartItems = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const cartTax = document.getElementById('cart-tax');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const paymentModal = document.getElementById('payment-modal');
+        const confirmPayment = document.getElementById('confirm-payment');
+        const searchInput = document.getElementById('search-input');
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        
+        // Navigation links
+        const forgotPasswordLink = document.getElementById('forgot-password-link');
+        const registerLink = document.getElementById('register-link');
+        const backToLogin = document.getElementById('back-to-login');
+        const backToLoginFromForgot = document.getElementById('back-to-login-from-forgot');
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading
+            setTimeout(() => {
+                loadingPage.style.opacity = '0';
+                setTimeout(() => {
+                    loadingPage.classList.add('hidden');
+                    loginPage.classList.remove('hidden');
+                }, 1000);
+            }, 3000);
+
+            // Populate menu items
+            populateMenu('veg', vegMenuItems);
+            populateMenu('nonveg', nonVegMenuItems);
+
+            // Event Listeners
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            forgotForm.addEventListener('submit', handleForgotPassword);
+            
+            // Navigation links
+            forgotPasswordLink.addEventListener('click', showForgotPasswordPage);
+            registerLink.addEventListener('click', showRegisterPage);
+            backToLogin.addEventListener('click', showLoginPage);
+            backToLoginFromForgot.addEventListener('click', showLoginPage);
+            
+            profileIcon.addEventListener('click', toggleProfileDropdown);
+            logoutBtn.addEventListener('click', handleLogout);
+            cartIcon.addEventListener('click', toggleCart);
+            closeCart.addEventListener('click', toggleCart);
+            checkoutBtn.addEventListener('click', showPaymentModal);
+            confirmPayment.addEventListener('click', handlePayment);
+            searchInput.addEventListener('input', handleSearch);
+            
+            menuTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabType = tab.getAttribute('data-tab');
+                    switchMenu(tabType);
+                });
+            });
+
+            // Close profile dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!profileIcon.contains(event.target) && !profileDropdown.contains(event.target)) {
+                    profileDropdown.classList.remove('active');
+                }
+            });
+        });
+
+        // Populate menu items
+        function populateMenu(type, itemsData) {
+            const menuContainer = document.getElementById(`${type}-menu`);
+            
+            // Clear existing content
+            if (type === 'nonveg') {
+                menuContainer.innerHTML = '';
+                
+                for (const category in itemsData) {
+                    const categoryHtml = `
+                        <div class="category">
+                            <h3 class="category-title">${category}</h3>
+                            <div class="menu-items" id="${type}-${category.replace(/\s+/g, '-').toLowerCase()}">
+                                <!-- Items will be populated here -->
+                            </div>
+                        </div>
+                    `;
+                    menuContainer.innerHTML += categoryHtml;
+                }
+            }
+            
+            // Populate items for each category
+            for (const category in itemsData) {
+                const categoryContainerId = `${type}-${category.replace(/\s+/g, '-').toLowerCase()}`;
+                const categoryContainer = document.getElementById(categoryContainerId) || 
+                                          menuContainer.querySelector(`#${type}-menu .category:nth-child(${Object.keys(itemsData).indexOf(category) + 1}) .menu-items`);
+                
+                if (categoryContainer) {
+                    itemsData[category].forEach(item => {
+                        const itemHtml = `
+                            <div class="menu-item" data-name="${item.name.toLowerCase()}" data-type="${item.type}">
+                                <img src="${item.image}" alt="${item.name}" class="item-image">
+                                <div class="item-details">
+                                    <div class="item-header">
+                                        <div class="item-name">${item.name}</div>
+                                        <div class="item-type ${item.type}"></div>
+                                    </div>
+                                    <div class="item-price">₹${item.price}</div>
+                                    <div class="item-actions">
+                                        <div class="quantity-control">
+                                            <button class="quantity-btn decrease">-</button>
+                                            <span class="quantity">0</span>
+                                            <button class="quantity-btn increase">+</button>
+                                        </div>
+                                        <button class="add-to-cart" data-item='${JSON.stringify(item)}'>Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        categoryContainer.innerHTML += itemHtml;
+                    });
+                }
+            }
+
+            // Add event listeners to the new buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const item = JSON.parse(this.getAttribute('data-item'));
+                    addToCart(item);
+                });
+            });
+
+            document.querySelectorAll('.quantity-btn.increase').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemElement = this.closest('.menu-item');
+                    const itemName = itemElement.getAttribute('data-name');
+                    const itemType = itemElement.getAttribute('data-type');
+                    const item = findItemByNameAndType(itemName, itemType);
+                    
+                    if (item) {
+                        addToCart(item);
+                        
+                        // Update quantity display
+                        const quantityElement = this.parentElement.querySelector('.quantity');
+                        const currentQuantity = parseInt(quantityElement.textContent);
+                        quantityElement.textContent = currentQuantity + 1;
+                    }
+                });
+            });
+
+            document.querySelectorAll('.quantity-btn.decrease').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemElement = this.closest('.menu-item');
+                    const itemName = itemElement.getAttribute('data-name');
+                    const itemType = itemElement.getAttribute('data-type');
+                    const item = findItemByNameAndType(itemName, itemType);
+                    
+                    if (item) {
+                        removeFromCart(item.name);
+                        
+                        // Update quantity display
+                        const quantityElement = this.parentElement.querySelector('.quantity');
+                        const currentQuantity = parseInt(quantityElement.textContent);
+                        if (currentQuantity > 0) {
+                            quantityElement.textContent = currentQuantity - 1;
+                        }
+                    }
+                });
+            });
+        }
+
+        // Find item by name and type
+        function findItemByNameAndType(name, type) {
+            const allItems = {...vegMenuItems, ...nonVegMenuItems};
+            
+            for (const category in allItems) {
+                const foundItem = allItems[category].find(item => 
+                    item.name.toLowerCase() === name && item.type === type
+                );
+                if (foundItem) return foundItem;
+            }
+            return null;
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                
+                // Set profile details
+                document.getElementById('profile-name').textContent = user.name;
+                document.getElementById('profile-email').textContent = user.email;
+                
+                // Switch to restaurant page
+                loginPage.classList.add('hidden');
+                restaurantPage.classList.remove('hidden');
+                
+                // Show welcome message
+                showNotification(`Welcome to Noufal Restaurant, ${user.name}!`);
+            } else {
+                alert("Invalid email or password. Try with demo accounts: user@noufal.com / noufal123");
+            }
+        }
+
+        // Handle registration
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('register-phone').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters!");
+                return;
+            }
+            
+            // Check if user already exists
+            if (users.some(u => u.email === email)) {
+                alert("User with this email already exists!");
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                email: email,
+                password: password,
+                name: name,
+                phone: phone
+            };
+            
+            users.push(newUser);
+            currentUser = newUser;
+            
+            // Set profile details
+            document.getElementById('profile-name').textContent = name;
+            document.getElementById('profile-email').textContent = email;
+            
+            // Switch to restaurant page
+            registerPage.classList.add('hidden');
+            restaurantPage.classList.remove('hidden');
+            
+            // Show success message
+            showNotification(`Account created successfully! Welcome ${name}!`);
+        }
+
+        // Handle forgot password
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value;
+            
+            // Check if user exists
+            const user = users.find(u => u.email === email);
+            
+            if (user) {
+                alert(`Password reset link sent to ${email}. In a real app, this would send an email. For now, your password is "${user.password}"`);
+                showLoginPage();
+            } else {
+                alert("No account found with this email!");
+            }
+        }
+
+        // Page navigation functions
+        function showLoginPage() {
+            loginPage.classList.remove('hidden');
+            registerPage.classList.add('hidden');
+            forgotPage.classList.add('hidden');
+            restaurantPage.classList.add('hidden');
+        }
+
+        function showRegisterPage() {
+            registerPage.classList.remove('hidden');
+            loginPage.classList.add('hidden');
+            forgotPage.classList.add('hidden');
+            restaurantPage.classList.add('hidden');
+        }
+
+        function showForgotPasswordPage() {
+            forgotPage.classList.remove('hidden');
+            loginPage.classList.add('hidden');
+            registerPage.classList.add('hidden');
+            restaurantPage.classList.add('hidden');
+        }
+
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            profileDropdown.classList.toggle('active');
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm("Are you sure you want to logout?")) {
+                currentUser = null;
+                cart = [];
+                updateCartDisplay();
+                
+                restaurantPage.classList.add('hidden');
+                loginPage.classList.remove('hidden');
+                profileDropdown.classList.remove('active');
+                
+                // Reset forms
+                document.getElementById('login-form').reset();
+                document.getElementById('register-form').reset();
+                document.getElementById('forgot-password-form').reset();
+            }
+        }
+
+        // Toggle cart sidebar
+        function toggleCart() {
+            cartSidebar.classList.toggle('active');
+            updateCartDisplay();
+        }
+
+        // Add item to cart
+        function addToCart(item) {
+            const existingItem = cart.find(cartItem => cartItem.name === item.name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Show notification
+            showNotification(`${item.name} added to cart!`);
+        }
+
+        // Remove item from cart
+        function removeFromCart(itemName) {
+            const itemIndex = cart.findIndex(item => item.name === itemName);
+            
+            if (itemIndex !== -1) {
+                if (cart[itemIndex].quantity > 1) {
+                    cart[itemIndex].quantity -= 1;
+                } else {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            
+            updateCartDisplay();
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div style="text-align: center; padding: 40px 0; color: #777;">Your cart is empty</div>';
+            } else {
+                cart.forEach(item => {
+                    const cartItemHtml = `
+                        <div class="cart-item">
+                            <div>
+                                <div class="cart-item-name">${item.name}</div>
+                                <div style="display: flex; gap: 10px; margin-top: 5px; font-size: 0.9rem;">
+                                    <button class="quantity-btn decrease-cart" data-name="${item.name}" style="width: 20px; height: 20px; font-size: 12px;">-</button>
+                                    <span>Qty: ${item.quantity}</span>
+                                    <button class="quantity-btn increase-cart" data-name="${item.name}" style="width: 20px; height: 20px; font-size: 12px;">+</button>
+                                </div>
+                            </div>
+                            <div class="cart-item-price">₹${item.price * item.quantity}</div>
+                        </div>
+                    `;
+                    cartItems.innerHTML += cartItemHtml;
+                });
+                
+                // Add event listeners to cart buttons
+                document.querySelectorAll('.decrease-cart').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const itemName = this.getAttribute('data-name');
+                        removeFromCart(itemName);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-cart').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const itemName = this.getAttribute('data-name');
+                        const item = cart.find(item => item.name === itemName);
+                        if (item) {
+                            addToCart(item);
+                        }
+                    });
+                });
+            }
+            
+            // Update totals
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.05;
+            const delivery = 40;
+            const total = subtotal + tax + delivery;
+            
+            cartSubtotal.textContent = `₹${subtotal}`;
+            cartTax.textContent = `₹${tax.toFixed(2)}`;
+            cartTotal.textContent = `₹${(total).toFixed(2)}`;
+        }
+
+        // Show payment modal
+        function showPaymentModal() {
+            if (cart.length === 0) {
+                alert("Your cart is empty. Add some items before checkout.");
+                return;
+            }
+            
+            paymentModal.classList.add('active');
+            cartSidebar.classList.remove('active');
+        }
+
+        // Handle payment
+        function handlePayment() {
+            // Show success message
+            alert("Payment successful! Your order will be delivered in 30-40 minutes. Thank you for choosing Noufal Restaurant!");
+            
+            // Reset cart
+            cart = [];
+            updateCartDisplay();
+            
+            // Close payment modal
+            paymentModal.classList.remove('active');
+        }
+
+        // Handle search
+        function handleSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                const itemName = item.getAttribute('data-name');
+                if (itemName.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Switch between veg and non-veg menus
+        function switchMenu(type) {
+            // Update active tab
+            menuTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === type) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Show/hide menus
+            document.getElementById('veg-menu').classList.toggle('hidden', type !== 'veg');
+            document.getElementById('nonveg-menu').classList.toggle('hidden', type !== 'nonveg');
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: var(--primary);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 500;
+                transform: translateY(100px);
+                opacity: 0;
+                transition: transform 0.3s, opacity 0.3s;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
